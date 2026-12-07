@@ -6,6 +6,7 @@ export interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   ogTitle,
   ogDescription,
   ogImage = 'https://whiterockfenceco.com/images/og-image.webp',
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -26,7 +28,7 @@ const {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
